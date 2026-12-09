@@ -1,0 +1,24 @@
+# Andrew Lin
+
+> Andrew Lin is a product manager in Los Angeles with 8+ years building B2B platforms and APIs on multi-tenant, event-driven cloud infrastructure. He has an engineering background (B.S. Electrical Engineering, UCLA; former software engineer) and builds LLM agents hands-on. He is open to Senior Product Manager roles, US remote or hybrid in Los Angeles.
+
+Contact: lin.andrew.y@gmail.com
+
+## Profile
+
+- [Home page](https://andrewylin.com/): bio, selected impact, experience, and projects
+- [Resume (PDF)](https://andrewylin.com/andrew-lin-resume.pdf): full resume
+- [LinkedIn](https://www.linkedin.com/in/andrew-y-lin/)
+- [GitHub](https://github.com/andrewylin)
+
+## Experience
+
+- Product Manager, KUBRA (2022 to 2026): product lead for KUBRA HQ, a multi-tenant B2B payment, document, and communication platform. Cut client onboarding time by 97.5%. Raised data importer throughput from about 1 to 385 accounts per second and added SLO monitoring. Catalyzed KUBRA's UX research function. Owned the Dropcountr mobile app and water-usage analytics platform.
+- Technical Product Manager, LegalZoom (2020 to 2021): reduced document processing errors by 99% and wait times by 90%; launched an agreement acceptance flow with a 90% acceptance rate; led SSO consolidation across six products.
+- Digital Product Manager, Bobit Business Media (2018 to 2019): moved B2B publishing products onto one SaaS platform.
+- iOS QA Engineer, Apple Search Ads (2016); Software Engineer, Teradata Labs (2015).
+
+## Projects
+
+- [Classroom Grading Agent](https://github.com/andrewylin/classroom_grading_agent): Python LLM agent that recommends essay grades from Google Classroom submissions against a teacher's rubric.
+- [AR Speedometer for Snap Spectacles](https://github.com/andrewylin/snap-spectacles/tree/main/Speedometer): augmented-reality speedometer prototype.

@@ -1,0 +1,12 @@
+{
+  "hosting": {
+    "public": "public",
+    "cleanUrls": true,
+    "trailingSlash": false,
+    "ignore": ["firebase.json", "**/.*"],
+    "headers": [
+      { "source": "**/*.@(jpg|webp|svg|css)", "headers": [{ "key": "Cache-Control", "value": "public, max-age=86400" }] },
+      { "source": "/llms.txt", "headers": [{ "key": "Content-Type", "value": "text/plain; charset=utf-8" }] }
+    ]
+  }
+}

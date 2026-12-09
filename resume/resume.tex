@@ -1,0 +1,125 @@
+% REFERENCE RESUME: base template for tailored resumes. Do not submit as is.
+% Copy to materials/<track>/resume-<company>-<role>.tex, then tailor the sections marked TAILOR.
+% Derived from the GitHub Sr PM Actions Compute resume (most recent, reflects current rules).
+% Compile with pdflatex (resume.cls must be in the same or a parent TEXINPUTS path).
+%
+% Fixed rules (see job-search-config.md, "Resume rules"):
+%  - KUBRA UX research bullet stays at position #1 or #2 and starts with "Catalyzed".
+%  - Do not tie the 97.5% onboarding result to the UX research.
+%  - AI tools: name GitHub Copilot (VS Code) and Claude Code; Cursor goes last.
+%  - LegalZoom SSO: never claim it shipped; describe the work with the architect and offshore team.
+%  - Skills: GitHub stays in the top 5 Tools (first on GitHub resumes); no Splunk. Skills column is ragged-right so words never hyphenate.
+%  - No em dashes. The GitHub resume this came from compiles to 2 pages.
+%
+\documentclass{resume}
+
+\usepackage[default]{lato}
+\usepackage[left=0.5in,top=0.5in,right=0.5in,bottom=0.5in]{geometry}
+\usepackage{fontawesome5}
+\usepackage{hyperref}
+
+\newcommand{\tab}[1]{\hspace{.2667\textwidth}\rlap{#1}}
+\newcommand{\itab}[1]{\hspace{0em}\rlap{#1}}
+
+\name{Andrew Lin}
+\address{
+Los Angeles, CA
+\quad
+\faIcon{linkedin-in} \space
+\href{https://www.linkedin.com/in/andrew-y-lin/}{andrew-y-lin}
+\quad
+\faEnvelope[Regular] \space
+\href{mailto:lin.andrew.y@gmail.com}{lin.andrew.y@gmail.com}
+}
+
+\begin{document}
+
+% TAILOR: 2 to 4 sentences. Swap the first clause and the closing clause to match the posting.
+\begin{rSection}{Summary}
+Product Manager with 8+ years building B2B platforms and APIs on multi-tenant, event-driven cloud infrastructure. Catalyzed KUBRA's UX research function and bases platform decisions on watching how customers work. Raised a data importer's throughput from 1 to 385 accounts/second with SLO monitoring. Engineering background (B.S. EE, former software engineer) with hands-on LLM agent prototyping, prompt evaluation, and daily use of AI developer tools such as GitHub Copilot and Claude Code.
+\end{rSection}
+
+% TAILOR: reorder or trim bullets and mirror posting keywords. Keep facts and numbers as is.
+\begin{rSection}{EXPERIENCE}
+
+\textbf{Product Manager} \hfill Jan 2022 -- Oct 2026\\
+KUBRA \hfill \textit{Remote}
+\begin{itemize}
+\itemsep -3pt
+\item Cut client onboarding time by 97.5\% as product lead for the strategy and architecture of KUBRA HQ, a multi-tenant, cloud-native B2B payment, document, and communication platform (microservices, event-driven workflows) for products representing about \$2.5T in annual document dollars; designed the account management and client data ingestion APIs that other teams built on.
+\item Catalyzed KUBRA's UX research function: shadowed client CSRs with a designer, and the findings led KUBRA to hire its first UX researcher. Saw CSRs pasting account numbers to look up customers and made account search the landing page; 71\% of users searched from it.
+\item Optimized an event-driven, parallelized data importer by removing dependency bottlenecks, increasing measured throughput from about 1 to 385 accounts/second (300K accounts in 13 minutes); implemented SLO monitoring and alerting after a production incident to detect failures earlier.
+\item Owned Dropcountr, a native mobile app in market for 3 years, and its water-usage analytics platform that detects residential leaks and irrigation from meter data, working with data and engineering teams on ML-based detection and leak tracking APIs.
+\end{itemize}
+
+\textbf{Technical Product Manager} \hfill Mar 2020 -- Dec 2021\\
+LegalZoom \hfill \textit{Remote}
+\begin{itemize}
+\itemsep -3pt
+\item Led modernization of customer document infrastructure, reducing processing errors by 99\% and wait times by 90\% for approximately 26K new customers per quarter.
+\item Launched a legal agreement acceptance flow that attained an industry-high 90\% acceptance rate.
+\item Worked with the technical architect and an offshore contract engineering team in India on a single sign-on consolidation across six products, analyzing technical and operational dependencies to reduce account support burden.
+\end{itemize}
+
+\textbf{Digital Product Manager} \hfill Oct 2018 -- Oct 2019\\
+Bobit Business Media \hfill \textit{Torrance, CA}
+\begin{itemize}
+\itemsep -3pt
+\item Led the transition of multiple B2B publishing products from bespoke services to a unified SaaS platform, consolidating fragmented workflows and improving operational scalability.
+\end{itemize}
+
+\textbf{iOS QA Engineer, Search Ads} \hfill Jan 2016 -- Nov 2016\\
+Apple \hfill \textit{Cupertino, CA}
+\begin{itemize}
+\itemsep -3pt
+\item Supported the launch of Apple Search Ads with iOS 10, resolving complex product issues across engineering and cross-functional teams; the product was adopted by 61\% of top-grossing apps and generated \$6B in annual revenue.
+\end{itemize}
+
+\textbf{Software Engineer} \hfill Feb 2015 -- Dec 2015\\
+Teradata Labs \hfill \textit{El Segundo, CA}
+\begin{itemize}
+\itemsep -3pt
+\item Developed C software for database gateway security and evaluated AWS services as cloud counterparts to core Teradata capabilities.
+\end{itemize}
+
+\end{rSection}
+
+% TAILOR: keep, swap, or drop projects depending on role (AI/LLM roles keep Grading Agent first).
+\begin{rSection}{AI \& TECHNICAL PROJECTS}
+
+\textbf{Classroom Grading Agent}
+\hfill
+\href{https://github.com/andrewylin/classroom_grading_agent}{github.com/andrewylin/classroom\_grading\_agent}
+\begin{itemize}
+\itemsep -3pt
+\item Designed and built an LLM agent in Python using GitHub Copilot that automates essay grading for English teachers, integrating with Google Classroom to turn a manual process into an AI-assisted workflow.
+\item Interviewed practicing English teachers and observed their grading workflow to define requirements, then iterated on the product based on observed needs and feedback.
+\item Evaluated LLM behavior and refined prompts and workflow steps to improve the quality and usefulness of generated feedback.
+\end{itemize}
+
+\textbf{AR Speedometer for Snap Spectacles}
+\hfill
+\href{https://github.com/andrewylin/snap-spectacles/tree/main/Speedometer}{github.com/andrewylin/snap-spectacles}
+\begin{itemize}
+\itemsep -3pt
+\item Independently built an augmented-reality speedometer for Snap Spectacles, from concept to working prototype, learning unfamiliar APIs using LLM-assisted tools (Cursor, ChatGPT).
+\end{itemize}
+
+\end{rSection}
+
+% TAILOR: reorder rows and items to match the posting. Only list skills Andrew actually has.
+\begin{rSection}{SKILLS}
+\begin{tabular}{ @{} >{\bfseries}l @{\hspace{4ex}} >{\raggedright\arraybackslash}p{0.78\textwidth} }
+Product & Customer Discovery, User Research, Product Strategy, Prioritization, PRDs, Market Research, Metrics \\
+Platform / Data & REST APIs, Event-driven Systems, Microservices, AWS, Kubernetes, SLOs, SQL/NoSQL Data Pipelines \\
+AI / LLM & GitHub Copilot, Claude Code, LLM Agents, Prompt Evaluation, ML-based Detection, Claude, ChatGPT, Rovo, Cursor \\
+Tools & Python, C++, GitHub, Jira, Confluence, Figma, Looker, Tableau, Honeycomb.io \\
+\end{tabular}
+\end{rSection}
+
+\begin{rSection}{Education \& Additional}
+{\bf B.S. Electrical Engineering}, \textit{Cum Laude}, UCLA \hfill 2010 -- 2014\\
+\href{https://www.credly.com/badges/9d4dd353-182c-4874-8e4c-dd7f918ab224}{Eagle Scout}
+\end{rSection}
+
+\end{document}
