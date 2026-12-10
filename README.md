@@ -6,13 +6,17 @@ Andrew Lin's personal site. Plain HTML and CSS, hosted on Firebase Hosting.
 |---|---|
 | `public/` | Everything that gets published (page, styles, images, resume PDF, robots.txt, sitemap.xml, llms.txt) |
 | `resume/` | Public resume source (no phone number). Build it and copy the PDF to `public/andrew-lin-resume.pdf` |
-| `firebase.json` | Hosting config |
+| `scripts/sync-games.sh` | Pulls the games from andrewylin/group-games into `public/games/` |
+| `firebase.json` | Hosting config (runs the games sync before each deploy) |
 
 ## Preview locally
 
 ```bash
+./scripts/sync-games.sh   # first time, or after changing a game
 npx serve public
 ```
+
+Then open the URL that `serve` prints (usually http://localhost:3000).
 
 ## Rebuild the resume PDF
 
@@ -26,6 +30,6 @@ cd resume && pdflatex -interaction=nonstopmode resume.tex && cp resume.pdf ../pu
 firebase deploy --only hosting
 ```
 
-The games in `public/games/` are copies of the `index.html` files in [andrewylin/group-games](https://github.com/andrewylin/group-games). After editing a game there, copy it over again.
+The games at `/games/<name>` come from [andrewylin/group-games](https://github.com/andrewylin/group-games). `scripts/sync-games.sh` downloads every folder with an `index.html` from its `main` branch into `public/games/` (git-ignored). `firebase deploy` runs it first, so to ship a game change: merge it in group-games, then deploy this site.
 
 When content changes, update `<lastmod>` in `public/sitemap.xml` and keep `public/llms.txt` in sync.
