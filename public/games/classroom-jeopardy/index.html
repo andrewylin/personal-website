@@ -1,0 +1,351 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Classroom Jeopardy</title>
+<style>
+  :root { --blue:#0a1f6b; --tile:#1b3fb5; --gold:#ffcc2e; --cream:#f7f4e8; --red:#b3202a; }
+  * { box-sizing: border-box; }
+  body { margin:0; font-family: "Trebuchet MS", Verdana, sans-serif; background: radial-gradient(circle at top, #1a3a9c, var(--blue)); color: var(--cream); min-height:100vh; }
+  .topbar { position:relative; padding:14px 12px 10px; }
+  h1 { text-align:center; margin:0; font-size:2rem; letter-spacing:1px; padding:0 150px; color:var(--gold); text-shadow:2px 2px 0 #000; }
+  .version { position:absolute; top:14px; right:14px; }
+  .version select { padding:7px 10px; border-radius:8px; border:2px solid var(--gold); background:#071650; color:var(--cream); font-size:1rem; font-weight:bold; cursor:pointer; }
+  .players { display:flex; flex-wrap:wrap; gap:8px; justify-content:center; padding:0 12px 10px; align-items:center; }
+  .chip { background: rgba(255,255,255,.12); border:2px solid var(--gold); border-radius:999px; padding:6px 12px; display:flex; gap:8px; align-items:center; font-weight:bold; }
+  .chip .score { color: var(--gold); font-size:1.2rem; min-width:2.5ch; text-align:right; }
+  .chip button { background:none; border:none; color:var(--cream); cursor:pointer; font-size:1rem; padding:0 3px; }
+  .adder input { padding:7px 10px; border-radius:8px; border:none; font-size:1rem; width:160px; }
+  button.btn { background: var(--gold); color:#2b2200; border:none; border-radius:8px; padding:8px 14px; font-weight:bold; font-size:1rem; cursor:pointer; }
+  button.btn.red { background: var(--red); color:#fff; }
+  button.btn.ghost { background: rgba(255,255,255,.15); color: var(--cream); }
+  .card button.btn.ghost { background:#d9d9e6; color:#222; }
+  button.btn:hover { filter:brightness(1.1); }
+  .board { display:grid; grid-template-columns: repeat(4, 1fr); gap:8px; max-width:1100px; margin:0 auto; padding:0 12px 20px; }
+  .head { background: var(--tile); border:3px solid #0a1f6b; border-radius:10px; padding:14px 6px; text-align:center; font-weight:bold; font-size:1.15rem; display:flex; flex-direction:column; justify-content:center; gap:4px; text-transform:uppercase; }
+  .head .ic { font-size:1.8rem; }
+  .tile { background: var(--tile); border:3px solid #0a1f6b; border-radius:10px; color: var(--gold); font-size:2.2rem; font-weight:bold; padding:28px 4px; cursor:pointer; text-align:center; transition: transform .1s; text-shadow:2px 2px 0 #000; }
+  .tile:hover { transform: scale(1.04); }
+  .tile.used { background: rgba(0,0,0,.3); border-color: transparent; color: transparent; text-shadow:none; cursor:default; pointer-events:none; }
+  .footer { text-align:center; padding-bottom:20px; display:flex; gap:10px; justify-content:center; flex-wrap:wrap; }
+  .overlay { position:fixed; inset:0; background: rgba(0,0,0,.8); display:none; align-items:center; justify-content:center; padding:14px; z-index:10; }
+  .overlay.show { display:flex; }
+  .card { background: var(--tile); color:var(--cream); border-radius:16px; max-width:820px; width:100%; max-height:94vh; overflow:auto; padding:22px 26px; text-align:center; border:6px solid var(--gold); }
+  .card .cat { color: var(--gold); font-weight:bold; text-transform:uppercase; letter-spacing:2px; font-size:.95rem; }
+  .card .pts { font-size:1.4rem; font-weight:bold; margin:2px 0 10px; color:var(--gold); }
+  .card .clue { font-size:2rem; margin:18px 0; font-weight:bold; text-transform:uppercase; line-height:1.3; }
+  .answer { display:none; font-size:1.8rem; font-weight:bold; color: var(--gold); margin:14px 0; padding:12px; background:rgba(0,0,0,.3); border-radius:10px; }
+  .answer.show { display:block; }
+  .actions { display:flex; flex-wrap:wrap; gap:8px; justify-content:center; margin-top:14px; }
+  .award { border-top:2px dashed rgba(255,255,255,.4); margin-top:18px; padding-top:12px; }
+  .award h4 { margin:0 0 8px; }
+  .prow { display:flex; flex-wrap:wrap; gap:8px; justify-content:center; align-items:center; margin:6px 0; }
+  .prow .pname { font-weight:bold; min-width:110px; text-align:right; }
+  .prow.missed { opacity:.6; }
+  .prow button:disabled { cursor:default; filter:grayscale(.5); }
+  .timer { font-size:3rem; font-weight:bold; font-variant-numeric: tabular-nums; margin:8px 0; color: var(--gold); }
+  @media (max-width: 700px) { .board { grid-template-columns: repeat(2, 1fr); } .tile { font-size:1.5rem; padding:18px 4px; } h1 { padding:0; font-size:1.5rem; margin-top:44px; } .card .clue { font-size:1.4rem; } }
+</style>
+</head>
+<body>
+<div class="topbar">
+  <h1>🏫 Classroom Jeopardy 🏫</h1>
+  <div class="version"><select id="versionSel" aria-label="Game version"></select></div>
+</div>
+
+<div class="players" id="players"></div>
+<div class="players adder">
+  <input id="newName" placeholder="Add a player or team" maxlength="24">
+  <button class="btn" id="addBtn">Add</button>
+</div>
+
+<div class="board" id="board"></div>
+<div class="footer">
+  <button class="btn ghost" id="resetBtn">Reset this version's tiles</button>
+  <button class="btn ghost" id="scoresBtn">Reset scores</button>
+</div>
+
+<div class="overlay" id="overlay"><div class="card" id="card"></div></div>
+
+<script>
+// ===== EDIT YOUR QUESTIONS HERE =====
+// Each category lists 5 clues worth 100 to 500 points: [clue, answer]
+const CAT_INFO = [
+  { id:'pop',    name:'Pop Culture',      icon:'🎬' },
+  { id:'idioms', name:'Common Idioms',    icon:'💬' },
+  { id:'math',   name:'Fast Math',        icon:'➕', timer:15 },
+  { id:'hist',   name:'American History', icon:'🇺🇸' }
+];
+
+const VERSIONS = [
+  { name:'Set 1', data:[
+    [ ["What Disney movie features the song 'Let It Go'?", "Frozen"],
+      ["Which short-video app was formerly called Musical.ly?", "TikTok"],
+      ["What is the name of the wizard school Harry Potter attends?", "Hogwarts"],
+      ["Which singer released the albums '1989' and 'Folklore'?", "Taylor Swift"],
+      ["In Minecraft, what green creature hisses and explodes near players?", "A Creeper"] ],
+    [ ["Complete the idiom: It's raining cats and ____.", "Dogs"],
+      ["What does 'break the ice' mean?", "To start a conversation and ease awkward tension"],
+      ["Which idiom means to reveal a secret by accident?", "Let the cat out of the bag"],
+      ["What does 'bite the bullet' mean?", "To bravely face something unpleasant"],
+      ["What does 'the elephant in the room' refer to?", "An obvious problem that everyone avoids discussing"] ],
+    [ ["7 x 8", "56"],
+      ["144 ÷ 12", "12"],
+      ["What is 15% of 200?", "30"],
+      ["25 x 12", "300"],
+      ["13 squared", "169"] ],
+    [ ["Who was the first President of the United States?", "George Washington"],
+      ["In what year was the Declaration of Independence adopted?", "1776"],
+      ["Which document begins with the words 'We the People'?", "The U.S. Constitution"],
+      ["Which president issued the Emancipation Proclamation?", "Abraham Lincoln"],
+      ["Which NASA mission put the first humans on the Moon in 1969?", "Apollo 11"] ]
+  ]},
+  { name:'Set 2', data:[
+    [ ["What color is Mario's hat?", "Red"],
+      ["Which streaming service produced 'Stranger Things'?", "Netflix"],
+      ["Which superhero's alter ego is Peter Parker?", "Spider-Man"],
+      ["Which singer performed the hit song 'Shape of You'?", "Ed Sheeran"],
+      ["In 'The Hunger Games', what is the name of the main character played by Jennifer Lawrence?", "Katniss Everdeen"] ],
+    [ ["Complete the idiom: A piece of ____.", "Cake (it means very easy)"],
+      ["What does 'hit the books' mean?", "To study"],
+      ["What does 'under the weather' mean?", "Feeling sick"],
+      ["What does 'spill the beans' mean?", "To reveal a secret"],
+      ["What does 'burn the midnight oil' mean?", "To work or study late into the night"] ],
+    [ ["9 x 6", "54"],
+      ["100 − 37", "63"],
+      ["What is 20% of 150?", "30"],
+      ["18 x 5", "90"],
+      ["What is the square root of 196?", "14"] ],
+    [ ["What city is the capital of the United States?", "Washington, D.C."],
+      ["Which ship carried the Pilgrims to America in 1620?", "The Mayflower"],
+      ["Who was president during the Civil War?", "Abraham Lincoln"],
+      ["What attack on December 7, 1941 brought the U.S. into World War II?", "The attack on Pearl Harbor"],
+      ["Which constitutional amendment gave women the right to vote?", "The 19th Amendment"] ]
+  ]},
+  { name:'Set 3', data:[
+    [ ["What animal is Simba in 'The Lion King'?", "A lion"],
+      ["Which boy band did Harry Styles start his career in?", "One Direction"],
+      ["What is the name of the toy cowboy in 'Toy Story'?", "Woody"],
+      ["Which battle royale game is famous for the 'Floss' dance emote?", "Fortnite"],
+      ["Which fantasy series features Frodo, Gandalf and Mordor?", "The Lord of the Rings"] ],
+    [ ["Complete the idiom: Don't count your chickens before they ____.", "Hatch"],
+      ["What does 'cost an arm and a leg' mean?", "To be very expensive"],
+      ["What does 'once in a blue moon' mean?", "Very rarely"],
+      ["What does 'beat around the bush' mean?", "To avoid getting to the point"],
+      ["What does 'cut corners' mean?", "To do something the quick or cheap way, skipping quality"] ],
+    [ ["12 x 4", "48"],
+      ["81 ÷ 9", "9"],
+      ["What is 10% of 450?", "45"],
+      ["15 x 15", "225"],
+      ["7 x 13", "91"] ],
+    [ ["What was the war between the North and South from 1861 to 1865 called?", "The Civil War"],
+      ["What are the first ten amendments to the Constitution called?", "The Bill of Rights"],
+      ["Which civil rights leader gave the 'I Have a Dream' speech?", "Martin Luther King Jr."],
+      ["Which 1803 purchase doubled the size of the United States?", "The Louisiana Purchase"],
+      ["Which economic crisis of the 1930s followed the 1929 stock market crash?", "The Great Depression"] ]
+  ]},
+  { name:'Set 4', data:[
+    [ ["What color is Pikachu?", "Yellow"],
+      ["What is the name of the yellow sponge who lives in a pineapple under the sea?", "SpongeBob SquarePants"],
+      ["Which Nintendo console from 2017 can be played handheld or on a TV?", "Nintendo Switch"],
+      ["Which singer is known for the hits 'Bad Guy' and 'Ocean Eyes'?", "Billie Eilish"],
+      ["Which Pixar movie is about a rat who dreams of being a chef in Paris?", "Ratatouille"] ],
+    [ ["What does 'out of the blue' mean?", "Unexpectedly"],
+      ["Complete the idiom: Actions speak louder than ____.", "Words"],
+      ["What does 'throw in the towel' mean?", "To give up"],
+      ["What does 'hit the nail on the head' mean?", "To say or do exactly the right thing"],
+      ["What does 'kill two birds with one stone' mean?", "To accomplish two things with one action"] ],
+    [ ["5 x 9", "45"],
+      ["6 x 12", "72"],
+      ["What is 50% of 86?", "43"],
+      ["11 x 13", "143"],
+      ["2 to the 6th power", "64"] ],
+    [ ["What is the name of the U.S. president's official residence?", "The White House"],
+      ["Which explorer sailed across the Atlantic in 1492 under the Spanish flag?", "Christopher Columbus"],
+      ["Which president led the U.S. through the Great Depression and most of World War II?", "Franklin D. Roosevelt"],
+      ["Which Underground Railroad conductor helped free many enslaved people?", "Harriet Tubman"],
+      ["Which 1954 Supreme Court case ruled that segregated public schools were unconstitutional?", "Brown v. Board of Education"] ]
+  ]},
+  { name:'Set 5', data:[
+    [ ["In the classic cartoon, what is the name of the mouse who chases Tom the cat? (Tom and ____)", "Jerry"],
+      ["Which Marvel Avenger wields a hammer and is the god of thunder?", "Thor"],
+      ["Which app is known for disappearing photos and a ghost logo?", "Snapchat"],
+      ["What is the name of the fictional African nation that is home to Black Panther?", "Wakanda"],
+      ["In 'Star Wars', which character reveals he is Luke's father?", "Darth Vader"] ],
+    [ ["Complete the idiom: Better late than ____.", "Never"],
+      ["What does 'bite off more than you can chew' mean?", "To take on more than you can handle"],
+      ["What does 'break a leg' mean?", "Good luck"],
+      ["What does 'let sleeping dogs lie' mean?", "Leave a situation alone so you do not cause trouble"],
+      ["What does 'barking up the wrong tree' mean?", "Pursuing the wrong course of action or blaming the wrong person"] ],
+    [ ["8 x 8", "64"],
+      ["90 + 47", "137"],
+      ["What is 30% of 80?", "24"],
+      ["16 x 6", "96"],
+      ["1000 ÷ 8", "125"] ],
+    [ ["How many stars are on the current U.S. flag?", "50"],
+      ["In which Alabama city did Rosa Parks refuse to give up her bus seat in 1955?", "Montgomery"],
+      ["What mid-1800s event drew thousands of people to California looking for gold?", "The California Gold Rush"],
+      ["Who was the first African American president of the United States?", "Barack Obama"],
+      ["Which 1776 pamphlet by Thomas Paine urged American independence?", "Common Sense"] ]
+  ]}
+];
+// ====================================
+
+const $ = id => document.getElementById(id);
+let state = { players: [], used: {}, version: 0 };
+let activeTimer = null;
+
+try {
+  const s = JSON.parse(localStorage.getItem('classroomJeopardy') || 'null');
+  if (s) state = { players: s.players || [], used: s.used || {}, version: Math.min(+s.version || 0, VERSIONS.length - 1) };
+} catch(e) {}
+function save() { try { localStorage.setItem('classroomJeopardy', JSON.stringify(state)); } catch(e) {} }
+
+function renderPlayers() {
+  const box = $('players');
+  box.innerHTML = '';
+  state.players.forEach((p, i) => {
+    const c = document.createElement('div');
+    c.className = 'chip';
+    const n = document.createElement('span'); n.textContent = p.name;
+    const sc = document.createElement('span'); sc.className = 'score'; sc.textContent = p.score;
+    const minus = document.createElement('button'); minus.textContent = '−'; minus.title = 'Subtract 100';
+    minus.onclick = () => { p.score -= 100; save(); renderPlayers(); };
+    const plus = document.createElement('button'); plus.textContent = '+'; plus.title = 'Add 100';
+    plus.onclick = () => { p.score += 100; save(); renderPlayers(); };
+    const del = document.createElement('button'); del.textContent = '✕'; del.title = 'Remove';
+    del.onclick = () => { if (confirm('Remove ' + p.name + '?')) { state.players.splice(i, 1); save(); renderPlayers(); } };
+    c.append(n, sc, minus, plus, del);
+    box.appendChild(c);
+  });
+}
+
+function renderBoard() {
+  const b = $('board');
+  b.innerHTML = '';
+  CAT_INFO.forEach(c => {
+    const h = document.createElement('div');
+    h.className = 'head';
+    h.innerHTML = '<span class="ic">' + c.icon + '</span><span>' + c.name + '</span>';
+    b.appendChild(h);
+  });
+  for (let r = 0; r < 5; r++) {
+    CAT_INFO.forEach((c, ci) => {
+      const key = 'v' + state.version + '-' + c.id + '-' + r;
+      const t = document.createElement('div');
+      t.className = 'tile' + (state.used[key] ? ' used' : '');
+      t.textContent = (r + 1) * 100;
+      t.onclick = () => openTile(ci, r);
+      b.appendChild(t);
+    });
+  }
+}
+
+function fmt(s) { const m = Math.floor(s / 60), x = s % 60; return m + ':' + String(x).padStart(2, '0'); }
+function esc(s) { return String(s).replace(/&/g,'&amp;').replace(/</g,'&lt;').replace(/>/g,'&gt;'); }
+
+function openTile(ci, r) {
+  const cat = CAT_INFO[ci];
+  const [clue, answer] = VERSIONS[state.version].data[ci][r];
+  const pts = (r + 1) * 100;
+  const key = 'v' + state.version + '-' + cat.id + '-' + r;
+
+  let body = '<div class="cat">' + cat.icon + ' ' + cat.name + '</div><div class="pts">' + pts + ' points</div>';
+  body += '<div class="clue">' + esc(clue) + '</div>';
+  if (cat.timer) body += '<div class="timer" id="timer">' + fmt(cat.timer) + '</div>';
+  body += '<div class="answer" id="ans">' + esc(answer) + '</div>';
+  body += '<div class="actions">';
+  if (cat.timer) body += '<button class="btn" id="timerBtn">Start ' + cat.timer + 's timer</button>';
+  body += '<button class="btn" id="reveal">Reveal answer</button></div>';
+  body += '<div class="award"><h4>Who answered?</h4><div id="awardBtns"></div></div>';
+  body += '<div class="actions" style="margin-top:20px"><button class="btn ghost" id="putBack">Put tile back</button><button class="btn red" id="noOne">Use up tile</button></div>';
+  $('card').innerHTML = body;
+
+  const ab = $('awardBtns');
+  if (!state.players.length) {
+    ab.textContent = 'Add players on the main screen first.';
+  } else {
+    state.players.forEach(p => {
+      const row = document.createElement('div');
+      row.className = 'prow';
+      const nm = document.createElement('span'); nm.className = 'pname'; nm.textContent = p.name;
+      const ok = document.createElement('button'); ok.className = 'btn'; ok.textContent = '✓ Correct +' + pts;
+      ok.onclick = () => { p.score += pts; finish(key); };
+      const bad = document.createElement('button'); bad.className = 'btn red'; bad.textContent = '✗ Wrong −' + pts;
+      bad.onclick = () => {
+        p.score -= pts; save(); renderPlayers();
+        ok.disabled = true; bad.disabled = true;
+        row.classList.add('missed');
+        bad.textContent = 'Missed −' + pts;
+      };
+      row.append(nm, ok, bad);
+      ab.appendChild(row);
+    });
+  }
+
+  $('reveal').onclick = () => { $('ans').classList.add('show'); $('reveal').style.display = 'none'; };
+  if ($('timerBtn')) setupTimer(cat.timer);
+  $('putBack').onclick = closeModal;
+  $('noOne').onclick = () => finish(key);
+  $('overlay').classList.add('show');
+}
+
+function setupTimer(total) {
+  const btn = $('timerBtn'), disp = $('timer');
+  let secs = total;
+  btn.onclick = () => {
+    if (activeTimer) { clearInterval(activeTimer); activeTimer = null; btn.textContent = 'Resume'; return; }
+    btn.textContent = 'Pause';
+    activeTimer = setInterval(() => {
+      secs--;
+      disp.textContent = fmt(Math.max(secs, 0));
+      if (secs <= 0) {
+        clearInterval(activeTimer); activeTimer = null; btn.textContent = "Time's up!";
+        disp.style.color = '#ff6b6b';
+      }
+    }, 1000);
+  };
+}
+
+function closeModal() {
+  if (activeTimer) { clearInterval(activeTimer); activeTimer = null; }
+  $('overlay').classList.remove('show');
+}
+function finish(key) { state.used[key] = true; save(); closeModal(); renderPlayers(); renderBoard(); }
+
+function addPlayer() {
+  const v = $('newName').value.trim();
+  if (!v) return;
+  state.players.push({ name: v, score: 0 });
+  $('newName').value = '';
+  save(); renderPlayers();
+}
+$('addBtn').onclick = addPlayer;
+$('newName').addEventListener('keydown', e => { if (e.key === 'Enter') addPlayer(); });
+
+const sel = $('versionSel');
+VERSIONS.forEach((v, i) => {
+  const o = document.createElement('option');
+  o.value = i; o.textContent = v.name;
+  sel.appendChild(o);
+});
+sel.value = state.version;
+sel.onchange = () => { state.version = +sel.value; save(); renderBoard(); };
+
+$('resetBtn').onclick = () => {
+  if (confirm('Bring back every tile in ' + VERSIONS[state.version].name + '?')) {
+    Object.keys(state.used).forEach(k => { if (k.startsWith('v' + state.version + '-')) delete state.used[k]; });
+    save(); renderBoard();
+  }
+};
+$('scoresBtn').onclick = () => {
+  if (confirm('Set every score back to 0?')) { state.players.forEach(p => p.score = 0); save(); renderPlayers(); }
+};
+$('overlay').addEventListener('click', e => { if (e.target === $('overlay')) closeModal(); });
+
+renderPlayers();
+renderBoard();
+</script>
+</body>
+</html>

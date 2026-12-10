@@ -22,3 +22,5 @@ Contact: lin.andrew.y@gmail.com
 
 - [Classroom Grading Agent](https://github.com/andrewylin/classroom_grading_agent): Python LLM agent that recommends essay grades from Google Classroom submissions against a teacher's rubric.
 - [AR Speedometer for Snap Spectacles](https://github.com/andrewylin/snap-spectacles/tree/main/Speedometer): augmented-reality speedometer prototype.
+- [Classroom Jeopardy](https://andrewylin.com/games/classroom-jeopardy): browser quiz game with team scoring and five question sets ([source](https://github.com/andrewylin/group-games/tree/main/classroom-jeopardy)).
+- [White Elephant Trivia](https://andrewylin.com/games/bible-trivia): holiday party game mixing Bible trivia, strength challenges, and name-that-song ([source](https://github.com/andrewylin/group-games/tree/main/bible-trivia)).
