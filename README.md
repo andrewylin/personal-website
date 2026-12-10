@@ -27,8 +27,10 @@ cd resume && pdflatex -interaction=nonstopmode resume.tex && cp resume.pdf ../pu
 ## Deploy
 
 ```bash
-firebase deploy --only hosting
+npx firebase-tools deploy --only hosting
 ```
+
+`npx` runs the Firebase CLI without installing it. If you install it globally (`npm install -g firebase-tools`), `firebase deploy --only hosting` does the same thing.
 
 The games at `/games/<name>` come from [andrewylin/group-games](https://github.com/andrewylin/group-games). `scripts/sync-games.sh` downloads every folder with an `index.html` from its `main` branch into `public/games/` (git-ignored). `firebase deploy` runs it first, so to ship a game change: merge it in group-games, then deploy this site.
 
