@@ -26,4 +26,6 @@ cd resume && pdflatex -interaction=nonstopmode resume.tex && cp resume.pdf ../pu
 firebase deploy --only hosting
 ```
 
+The games in `public/games/` are copies of the `index.html` files in [andrewylin/group-games](https://github.com/andrewylin/group-games). After editing a game there, copy it over again.
+
 When content changes, update `<lastmod>` in `public/sitemap.xml` and keep `public/llms.txt` in sync.

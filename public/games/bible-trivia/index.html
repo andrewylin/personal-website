@@ -1,0 +1,270 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>White Elephant Trivia</title>
+<style>
+  :root { --green:#0f3d2e; --red:#b3202a; --gold:#f5c542; --cream:#fff8e7; }
+  * { box-sizing: border-box; }
+  body { margin:0; font-family: "Trebuchet MS", Verdana, sans-serif; background: radial-gradient(circle at top, #1a5c45, var(--green)); color: var(--cream); min-height:100vh; }
+  .topbar { position:relative; padding:14px 12px 14px; }
+  h1 { text-align:center; margin:0; font-size:2rem; letter-spacing:1px; padding:0 150px; }
+  .version { position:absolute; top:14px; right:14px; }
+  .version select { padding:7px 10px; border-radius:8px; border:2px solid var(--gold); background:#0b2c21; color:var(--cream); font-size:1rem; font-weight:bold; cursor:pointer; }
+  button.btn { background: var(--gold); color:#2b2200; border:none; border-radius:8px; padding:8px 14px; font-weight:bold; font-size:1rem; cursor:pointer; }
+  button.btn.red { background: var(--red); color:#fff; }
+  button.btn.ghost { background: rgba(255,255,255,.15); color: var(--cream); }
+  .card button.btn.ghost { background:#e4dcc4; color:#333; }
+  button.btn:hover { filter:brightness(1.1); }
+  .board { display:grid; grid-template-columns: repeat(4, 1fr); gap:8px; max-width:1100px; margin:0 auto; padding:0 12px 20px; }
+  .head { background: var(--red); border-radius:10px; padding:14px 6px; text-align:center; font-weight:bold; font-size:1.15rem; display:flex; flex-direction:column; justify-content:center; gap:4px; }
+  .head .ic { font-size:1.8rem; }
+  .tile { background:#1e56a0; border:3px solid #0d2f5c; border-radius:10px; color: var(--gold); font-size:2rem; font-weight:bold; padding:26px 4px; cursor:pointer; text-align:center; transition: transform .1s; }
+  .tile:hover { transform: scale(1.04); }
+  .tile.used { background: rgba(0,0,0,.3); border-color: transparent; color: transparent; cursor:default; pointer-events:none; }
+  .footer { text-align:center; padding-bottom:20px; }
+  .overlay { position:fixed; inset:0; background: rgba(0,0,0,.75); display:none; align-items:center; justify-content:center; padding:14px; z-index:10; }
+  .overlay.show { display:flex; }
+  .card { background: var(--cream); color:#222; border-radius:16px; max-width:760px; width:100%; max-height:92vh; overflow:auto; padding:22px 26px; text-align:center; border:6px solid var(--gold); }
+  .card .cat { color: var(--red); font-weight:bold; text-transform:uppercase; letter-spacing:2px; font-size:.9rem; }
+  .card .pts { font-size:1.4rem; font-weight:bold; margin:2px 0 10px; }
+  .card .blurb { font-size:1.35rem; margin:10px 0; }
+  .hint { display:none; }
+  .hint.show { display:block; }
+  .scramble { font-size:2.6rem; letter-spacing:.35em; font-weight:bold; color: var(--green); margin:14px 0; word-break:break-word; }
+  .emoji { font-size:4rem; margin:14px 0; line-height:1.3; }
+  .answer { display:none; font-size:1.8rem; font-weight:bold; color: var(--red); margin:12px 0; }
+  .answer.show { display:block; }
+  .actions { display:flex; flex-wrap:wrap; gap:8px; justify-content:center; margin-top:14px; }
+  .timer { font-size:3.4rem; font-weight:bold; font-variant-numeric: tabular-nums; margin:10px 0; color: var(--green); }
+  @media (max-width: 700px) { .board { grid-template-columns: repeat(2, 1fr); } .tile { font-size:1.5rem; padding:18px 4px; } h1 { padding:0; font-size:1.5rem; margin-top:44px; } }
+</style>
+</head>
+<body>
+<div class="topbar">
+  <h1>🎁 White Elephant Trivia 🎁</h1>
+  <div class="version"><select id="versionSel" aria-label="Game version"></select></div>
+</div>
+
+<div class="board" id="board"></div>
+<div class="footer"><button class="btn ghost" id="resetBtn">Reset this version</button></div>
+
+<div class="overlay" id="overlay"><div class="card" id="card"></div></div>
+
+<script>
+// ===== EDIT YOUR QUESTIONS HERE =====
+const SONG_ITEMS = [{ pts:100 }, { pts:200 }, { pts:300 }, { pts:400 }, { pts:500 }];
+
+const VERSIONS = [
+  { name:'Version 1', cats:[
+    { id:'books', name:'Books of the Bible', icon:'📖', items:[
+      { pts:100, answer:'Genesis',  blurb:'The very first book of the Bible. It starts with creation and ends with Joseph in Egypt.' },
+      { pts:200, answer:'Daniel',   blurb:'A young exile in Babylon survives a night in a den of lions.' },
+      { pts:300, answer:'Nehemiah', blurb:'A cupbearer to the Persian king returns to Jerusalem to rebuild the city walls.' },
+      { pts:400, answer:'Philemon', blurb:'A one-chapter letter from Paul asking a friend to welcome back a runaway slave named Onesimus.' },
+      { pts:500, answer:'Obadiah',  blurb:'The shortest book in the Old Testament, just one chapter, a prophecy against Edom.' }
+    ]},
+    { id:'exodus', name:'Exodus in Emojis', icon:'🌊', items:[
+      { pts:100, emoji:'👶🧺🌊👸',        answer:'Baby Moses is placed in a basket on the Nile and found by Pharaoh\'s daughter' },
+      { pts:200, emoji:'🔥🌿👞🗣️',       answer:'Moses and the burning bush' },
+      { pts:300, emoji:'🩸🐸🦟🦗⚡',      answer:'The plagues of Egypt' },
+      { pts:400, emoji:'🐑🩸🚪😇',        answer:'The first Passover (lamb\'s blood on the doorposts)' },
+      { pts:500, emoji:'🏃‍♂️🌊↔️🏃‍♀️🐎💥', answer:'Crossing the Red Sea' }
+    ]},
+    { id:'strength', name:'Strength', icon:'💪', items:[
+      { pts:100, title:'Wall Sit',      desc:'Back against the wall, knees at 90 degrees. Hold as long as you can. Beat 30 seconds to score.', timer:'up' },
+      { pts:200, title:'Pushup Sprint', desc:'Most pushups in 30 seconds. 15 or more to score.', timer:30 },
+      { pts:300, title:'Plank Hold',    desc:'Hold a plank as long as you can. 60 seconds to score.', timer:'up' },
+      { pts:400, title:'Gift Hold',     desc:'Hold the heaviest wrapped gift straight out in front of you for 45 seconds.', timer:45 },
+      { pts:500, title:'Arm Wrestle',   desc:'Challenge anyone in the room. Win the match to score.', timer:null }
+    ]},
+    { id:'song', name:'Name That Song', icon:'🎵', items: SONG_ITEMS }
+  ]},
+
+  { name:'Version 2', cats:[
+    { id:'books', name:'Books of the Bible', icon:'📖', items:[
+      { pts:100, answer:'Matthew',      blurb:'The first book of the New Testament. It opens with a genealogy of Jesus and includes the Sermon on the Mount.' },
+      { pts:200, answer:'Jonah',        blurb:'A prophet runs from God, gets swallowed by a great fish, then reluctantly preaches to Nineveh.' },
+      { pts:300, answer:'Esther',       blurb:'A Jewish queen in Persia risks her life to save her people. God is never named in the book.' },
+      { pts:400, answer:'Habakkuk',     blurb:'A prophet questions why God allows injustice, then ends by choosing to rejoice anyway.' },
+      { pts:500, answer:'Lamentations', blurb:'Poetic songs of grief over the destruction of Jerusalem, traditionally credited to Jeremiah.' }
+    ]},
+    { id:'exodus', name:'Exodus in Emojis', icon:'🌊', items:[
+      { pts:100, emoji:'🪄🐍🧔',          answer:'Moses\' staff turns into a snake' },
+      { pts:200, emoji:'🍞☁️🐦🏜️',        answer:'Manna and quail provided in the wilderness' },
+      { pts:300, emoji:'🪨💧🏜️😮‍💨',      answer:'Water from the rock' },
+      { pts:400, emoji:'🙌🧓⚔️🏔️',        answer:'Aaron and Hur hold up Moses\' arms during the battle with Amalek' },
+      { pts:500, emoji:'🐮✨🔥📜💥',      answer:'The golden calf and Moses breaking the tablets' }
+    ]},
+    { id:'strength', name:'Strength', icon:'💪', items:[
+      { pts:100, title:'Squat Hold',     desc:'Hold a deep squat, thighs parallel to the floor. Beat 30 seconds to score.', timer:'up' },
+      { pts:200, title:'Jumping Jacks',  desc:'Most jumping jacks in 30 seconds. 40 or more to score.', timer:30 },
+      { pts:300, title:'Pushup Marathon', desc:'Most pushups in 60 seconds. 25 or more to score.', timer:60 },
+      { pts:400, title:'Gift Carry',     desc:'Carry the two heaviest wrapped gifts across the room and back without setting them down.', timer:null },
+      { pts:500, title:'Arm Wrestle',    desc:'Best of three against an opponent the host picks.', timer:null }
+    ]},
+    { id:'song', name:'Name That Song', icon:'🎵', items: SONG_ITEMS }
+  ]},
+
+  { name:'Version 3', cats:[
+    { id:'books', name:'Books of the Bible', icon:'📖', items:[
+      { pts:100, answer:'Joshua',       blurb:'Israel crosses the Jordan and the walls of Jericho fall.' },
+      { pts:200, answer:'Acts',         blurb:'The sequel to Luke. It covers Pentecost and the spread of the church through Peter and Paul.' },
+      { pts:300, answer:'Revelation',   blurb:'The final book of the Bible, a vision John received while exiled on the island of Patmos.' },
+      { pts:400, answer:'Malachi',      blurb:'The last book of the Old Testament, written to a people who had grown careless in their worship.' },
+      { pts:500, answer:'Ecclesiastes', blurb:'A Teacher reflects that everything under the sun is fleeting, yet there is a time for every purpose.' }
+    ]},
+    { id:'exodus', name:'Exodus in Emojis', icon:'🌊', items:[
+      { pts:100, emoji:'🧱🌾🏗️😓',        answer:'The Israelites forced to make bricks without straw' },
+      { pts:200, emoji:'👴👴👑🗣️✋',      answer:'Moses and Aaron ask Pharaoh to let the people go' },
+      { pts:300, emoji:'🏔️☁️⚡📜',        answer:'The Ten Commandments at Mount Sinai' },
+      { pts:400, emoji:'☁️🔥🌙🚶‍♂️🚶‍♀️',  answer:'The pillar of cloud by day and fire by night' },
+      { pts:500, emoji:'⛺🪙🧵✨',         answer:'Building the tabernacle' }
+    ]},
+    { id:'strength', name:'Strength', icon:'💪', items:[
+      { pts:100, title:'Plank Hold',   desc:'Hold a plank. Beat 30 seconds to score.', timer:'up' },
+      { pts:200, title:'Lunge Sprint', desc:'Most alternating lunges in 30 seconds. 25 or more to score.', timer:30 },
+      { pts:300, title:'Burpee Blitz', desc:'Most burpees in 30 seconds. 10 or more to score.', timer:30 },
+      { pts:400, title:'Superman Hold', desc:'Lie face down, lift arms and legs off the floor. Beat 45 seconds to score.', timer:'up' },
+      { pts:500, title:'Arm Wrestle Gauntlet', desc:'Beat two opponents in a row.', timer:null }
+    ]},
+    { id:'song', name:'Name That Song', icon:'🎵', items: SONG_ITEMS }
+  ]}
+];
+// ====================================
+
+const $ = id => document.getElementById(id);
+let state = { used: {}, version: 0 };
+let activeTimer = null;
+const scrambles = {};
+
+try {
+  const s = JSON.parse(localStorage.getItem('weTrivia3') || 'null');
+  if (s && s.used) state = { used: s.used, version: Math.min(+s.version || 0, VERSIONS.length - 1) };
+} catch(e) {}
+function save() { try { localStorage.setItem('weTrivia3', JSON.stringify(state)); } catch(e) {} }
+
+function scramble(word) {
+  const letters = word.toUpperCase().replace(/[^A-Z]/g, '').split('');
+  let out;
+  do {
+    out = letters.slice();
+    for (let i = out.length - 1; i > 0; i--) {
+      const j = Math.floor(Math.random() * (i + 1));
+      [out[i], out[j]] = [out[j], out[i]];
+    }
+  } while (out.join('') === letters.join('') && letters.length > 1);
+  return out.join('');
+}
+
+function cats() { return VERSIONS[state.version].cats; }
+
+function renderBoard() {
+  const b = $('board');
+  b.innerHTML = '';
+  cats().forEach(c => {
+    const h = document.createElement('div');
+    h.className = 'head';
+    h.innerHTML = '<span class="ic">' + c.icon + '</span><span>' + c.name + '</span>';
+    b.appendChild(h);
+  });
+  for (let r = 0; r < 5; r++) {
+    cats().forEach(c => {
+      const key = 'v' + state.version + '-' + c.id + '-' + r;
+      const t = document.createElement('div');
+      t.className = 'tile' + (state.used[key] ? ' used' : '');
+      t.textContent = c.items[r].pts;
+      t.onclick = () => openTile(c, r);
+      b.appendChild(t);
+    });
+  }
+}
+
+function fmt(s) { const m = Math.floor(s / 60), x = s % 60; return m + ':' + String(x).padStart(2, '0'); }
+
+function openTile(cat, r) {
+  const item = cat.items[r];
+  const key = 'v' + state.version + '-' + cat.id + '-' + r;
+  const card = $('card');
+  let body = '<div class="cat">' + cat.icon + ' ' + cat.name + '</div><div class="pts">' + item.pts + ' points</div>';
+  let buttons = '';
+
+  if (cat.id === 'books') {
+    if (!scrambles[key]) scrambles[key] = scramble(item.answer);
+    body += '<div class="scramble">' + scrambles[key] + '</div>';
+    body += '<div class="blurb hint" id="hint">' + item.blurb + '</div>';
+    body += '<div class="answer" id="ans">' + item.answer + '</div>';
+    buttons = '<button class="btn" id="hintBtn">Show hint</button><button class="btn" id="reveal">Reveal answer</button>';
+  } else if (cat.id === 'exodus') {
+    body += '<div class="emoji">' + item.emoji + '</div><div>What Exodus story is this?</div>';
+    body += '<div class="answer" id="ans">' + item.answer + '</div>';
+    buttons = '<button class="btn" id="reveal">Reveal answer</button>';
+  } else if (cat.id === 'strength') {
+    body += '<div class="blurb"><b>' + item.title + '</b><br>' + item.desc + '</div>';
+    if (item.timer !== null) {
+      body += '<div class="timer" id="timer">' + (item.timer === 'up' ? '0:00' : fmt(item.timer)) + '</div>';
+      buttons = '<button class="btn" id="timerBtn">Start timer</button>';
+    }
+    body += '<div style="font-size:.85rem;color:#666">Skip any challenge that does not feel safe for you.</div>';
+  } else {
+    body += '<div class="blurb">🎶 Host: play a song of your choice now!</div>';
+  }
+
+  body += '<div class="actions">' + buttons + '</div>';
+  body += '<div class="actions" style="margin-top:22px"><button class="btn ghost" id="putBack">Put tile back</button><button class="btn red" id="done">Done (use up tile)</button></div>';
+  card.innerHTML = body;
+
+  if ($('hintBtn')) $('hintBtn').onclick = () => { $('hint').classList.add('show'); $('hintBtn').style.display = 'none'; };
+  if ($('reveal')) $('reveal').onclick = () => { $('ans').classList.add('show'); $('reveal').style.display = 'none'; };
+  if ($('timerBtn')) setupTimer(item.timer);
+  $('putBack').onclick = closeModal;
+  $('done').onclick = () => { state.used[key] = true; save(); closeModal(); renderBoard(); };
+  $('overlay').classList.add('show');
+}
+
+function setupTimer(mode) {
+  const btn = $('timerBtn'), disp = $('timer');
+  let secs = mode === 'up' ? 0 : mode;
+  btn.onclick = () => {
+    if (activeTimer) {
+      clearInterval(activeTimer); activeTimer = null; btn.textContent = 'Start timer'; return;
+    }
+    btn.textContent = 'Stop timer';
+    activeTimer = setInterval(() => {
+      if (mode === 'up') { secs++; } else { secs--; }
+      disp.textContent = fmt(Math.max(secs, 0));
+      if (mode !== 'up' && secs <= 0) {
+        clearInterval(activeTimer); activeTimer = null; btn.textContent = 'Time!';
+        disp.style.color = '#b3202a';
+      }
+    }, 1000);
+  };
+}
+
+function closeModal() {
+  if (activeTimer) { clearInterval(activeTimer); activeTimer = null; }
+  $('overlay').classList.remove('show');
+}
+
+const sel = $('versionSel');
+VERSIONS.forEach((v, i) => {
+  const o = document.createElement('option');
+  o.value = i; o.textContent = v.name;
+  sel.appendChild(o);
+});
+sel.value = state.version;
+sel.onchange = () => { state.version = +sel.value; save(); renderBoard(); };
+
+$('resetBtn').onclick = () => {
+  if (confirm('Bring back every tile in ' + VERSIONS[state.version].name + '?')) {
+    Object.keys(state.used).forEach(k => { if (k.startsWith('v' + state.version + '-')) delete state.used[k]; });
+    save(); renderBoard();
+  }
+};
+$('overlay').addEventListener('click', e => { if (e.target === $('overlay')) closeModal(); });
+
+renderBoard();
+</script>
+</body>
+</html>
