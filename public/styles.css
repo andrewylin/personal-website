@@ -75,8 +75,10 @@ h3 { font-size: 19px; margin: 0 0 6px; }
   .timeline li { grid-template-columns: 1fr; gap: 4px; }
   .nav nav a { margin-left: 14px; }
 }
-@media (max-width: 520px) {
+@media (max-width: 560px) {
   .nav nav { display: none; }
+}
+@media (max-width: 520px) {
   .stats { grid-template-columns: 1fr; }
   section { padding-top: 52px; padding-bottom: 52px; }
 }
