@@ -56,6 +56,8 @@ h3 { font-size: 19px; margin: 0 0 6px; }
 .card { background: var(--bg); border-radius: var(--radius); padding: 28px; display: flex; flex-direction: column; }
 .card p { color: var(--muted); margin: 0 0 14px; }
 .card .tags { font-size: 14px; }
+.cards.on-bg .card { background: var(--band); }
+.section-intro { color: var(--muted); margin: -8px 0 24px; }
 .card a { margin-top: auto; font-weight: 600; }
 .card .links { margin-top: auto; display: flex; flex-wrap: wrap; gap: 8px 20px; }
 .card .links a { margin-top: 0; }
