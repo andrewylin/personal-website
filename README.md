@@ -34,4 +34,6 @@ npx firebase-tools deploy --only hosting
 
 The games at `/games/<name>` come from [andrewylin/group-games](https://github.com/andrewylin/group-games). `scripts/sync-games.sh` downloads every folder with an `index.html` from its `main` branch into `public/games/` (git-ignored). `firebase deploy` runs it first, so to ship a game change: merge it in group-games, then deploy this site.
 
+`styles.css` is served with `Cache-Control: no-cache`, so browsers check for a new version on each visit. The `?v=` on its `<link>` in `index.html` and `404.html` only needs bumping if visitors still have an old copy cached.
+
 When content changes, update `<lastmod>` in `public/sitemap.xml` and keep `public/llms.txt` in sync.
