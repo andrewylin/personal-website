@@ -57,7 +57,8 @@
   <header class="site-header">
     <div class="wrap nav">
       <a class="brand" href="/">Andrew Lin</a>
-      <nav aria-label="Main">
+      <button class="menu-toggle" type="button" aria-expanded="false" aria-controls="site-nav"><span aria-hidden="true">☰</span> Menu</button>
+      <nav id="site-nav" aria-label="Main">
         <a href="#impact">Impact</a>
         <a href="#experience">Experience</a>
         <a href="#projects">Projects</a>
@@ -203,5 +204,20 @@
   <footer class="wrap footer">
     <p>© 2026 Andrew Lin · B.S. Electrical Engineering, UCLA · Eagle Scout</p>
   </footer>
+
+  <script>
+    // Mobile menu: toggle with the button, close on link tap, outside tap, or Escape
+    (() => {
+      const btn = document.querySelector('.menu-toggle');
+      const nav = document.getElementById('site-nav');
+      const set = open => { nav.classList.toggle('open', open); btn.setAttribute('aria-expanded', String(open)); };
+      btn.addEventListener('click', () => set(btn.getAttribute('aria-expanded') !== 'true'));
+      nav.addEventListener('click', e => { if (e.target.closest('a')) set(false); });
+      document.addEventListener('click', e => { if (!e.target.closest('.site-header')) set(false); });
+      document.addEventListener('keydown', e => {
+        if (e.key === 'Escape' && btn.getAttribute('aria-expanded') === 'true') { set(false); btn.focus(); }
+      });
+    })();
+  </script>
 </body>
 </html>
