@@ -23,6 +23,7 @@ a { color: var(--accent); }
 .brand { font-weight: 700; color: var(--ink); text-decoration: none; }
 .nav nav a { margin-left: 22px; color: var(--muted); text-decoration: none; font-size: 15px; }
 .nav nav a:hover { color: var(--ink); }
+.menu-toggle { display: none; }
 
 section { padding-top: 72px; padding-bottom: 72px; scroll-margin-top: 60px; }
 .band { background: var(--band); }
@@ -75,8 +76,12 @@ h3 { font-size: 19px; margin: 0 0 6px; }
   .timeline li { grid-template-columns: 1fr; gap: 4px; }
   .nav nav a { margin-left: 14px; }
 }
-@media (max-width: 560px) {
-  .nav nav { display: none; }
+@media (max-width: 720px) {
+  .menu-toggle { display: inline-flex; align-items: center; gap: 6px; min-height: 40px; padding: 6px 14px; border: 1px solid var(--line); border-radius: 999px; background: none; color: var(--ink); font: inherit; font-size: 15px; cursor: pointer; }
+  .nav nav { display: none; position: absolute; top: 60px; left: 0; right: 0; padding: 8px 0; background: var(--bg); border-bottom: 1px solid var(--line); box-shadow: 0 8px 16px rgba(28, 43, 54, .08); }
+  .nav nav.open { display: block; }
+  .nav nav a { display: block; margin: 0; padding: 12px 24px; font-size: 17px; color: var(--ink); }
+  .nav nav a:hover { background: var(--band); }
 }
 @media (max-width: 520px) {
   .stats { grid-template-columns: 1fr; }
