@@ -1,6 +1,6 @@
 #!/usr/bin/env bash
 # Downloads the games from github.com/andrewylin/group-games (main branch)
-# into public/games/. Runs automatically before `firebase deploy`.
+# (index.html and og.jpg preview image) into public/games/. Runs automatically before `firebase deploy`.
 set -euo pipefail
 cd "$(dirname "$0")/.."
 
@@ -17,6 +17,7 @@ for dir in "$tmp"/*/; do
   if [ -f "$dir/index.html" ]; then
     mkdir -p "public/games/$name"
     cp "$dir/index.html" "public/games/$name/"
+    if [ -f "$dir/og.jpg" ]; then cp "$dir/og.jpg" "public/games/$name/"; fi
   fi
 done
 
