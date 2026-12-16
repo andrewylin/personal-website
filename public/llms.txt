@@ -21,6 +21,8 @@ Contact: lin.andrew.y@gmail.com
 ## Projects
 
 - [Classroom Grading Agent](https://github.com/andrewylin/classroom_grading_agent): Python LLM agent that recommends essay grades from Google Classroom submissions against a teacher's rubric.
+- Job Search Agent System (private repository): Claude Code agents that find and qualify roles, tailor resumes and cover letters, submit applications, keep the application log, and check Gmail daily on a schedule; every change ships as a reviewed pull request.
+- [This website](https://github.com/andrewylin/personal-website): andrewylin.com, built in about a week with Claude Code through reviewed pull requests; static HTML and CSS on Firebase Hosting.
 - [AR Speedometer for Snap Spectacles](https://github.com/andrewylin/snap-spectacles/tree/main/Speedometer): augmented-reality speedometer prototype.
 
 ## Games
