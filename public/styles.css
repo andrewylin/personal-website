@@ -96,6 +96,14 @@ h3 { font-size: 19px; margin: 0 0 6px; }
 .faq dt { font-weight: 700; font-size: 19px; line-height: 1.35; margin-bottom: 6px; }
 .faq dd { margin: 0; color: var(--muted); }
 
+/* Privacy page */
+.prose { max-width: 740px; }
+.prose h1 { font-size: 36px; margin-bottom: 8px; }
+.prose h2 { font-size: 22px; margin: 36px 0 8px; scroll-margin-top: 76px; }
+.prose p { margin: 0 0 14px; }
+.prose .fine { margin: 0 0 24px; }
+.footer a { color: inherit; }
+
 /* Home page link to consulting */
 .offer { display: flex; align-items: center; justify-content: space-between; gap: 24px 48px; }
 .offer h2 { margin-bottom: 10px; }
