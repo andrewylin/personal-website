@@ -123,7 +123,7 @@
         </picture>
         <div>
           <h2>Who you'd work with</h2>
-          <p>I spent almost 8 years as a software product manager, most recently at KUBRA, working on payment and customer communication software for utilities and government agencies. Before that I was an engineer.</p>
+          <p>I spent 8 years as a software product manager, most recently at KUBRA, working on payment and customer communication software for utilities and government agencies. Before that I was an engineer.</p>
           <p>My best ideas have come from watching people work. At KUBRA, a designer and I shadowed customer service reps and saw them pasting account numbers to look people up. We made account search the first screen, and 71% of users searched from it.</p>
           <p>For a personal project, I interviewed English teachers, watched them grade, and built an <a href="https://github.com/andrewylin/classroom_grading_agent" target="_blank" rel="noopener">AI grading assistant</a> that recommends scores and leaves the final call to the teacher.</p>
           <p><a href="/#experience">See my full background</a></p>
@@ -157,10 +157,13 @@
   </main>
 
   <footer class="wrap footer">
-    <p>© 2026 Andrew Lin · <a href="/">andrewylin.com</a> · <a href="/privacy">Privacy</a></p>
+    <p>© <span id="year">2026</span> Andrew Lin · <a href="/">andrewylin.com</a> · <a href="/privacy">Privacy</a></p>
   </footer>
 
   <script>
+    // Keep the footer year current
+    document.getElementById('year').textContent = new Date().getFullYear();
+
     // Count email clicks in Google Analytics as consulting_email_click
     document.querySelectorAll('[data-lead]').forEach(a =>
       a.addEventListener('click', () => gtag('event', 'consulting_email_click', { placement: a.dataset.lead })));

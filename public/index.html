@@ -12,7 +12,7 @@
     gtag('config', 'G-T86JRCF20Z');
   </script>
   <title>Andrew Lin | Product Manager for B2B Platforms, APIs, and AI</title>
-  <meta name="description" content="Andrew Lin is a product manager with 8+ years building B2B platforms and APIs, an engineering background, and hands-on AI agent work. Open to Senior Product Manager roles.">
+  <meta name="description" content="Andrew Lin is a product manager with 8 years building B2B platforms and APIs, an engineering background, and hands-on AI agent work. Open to Senior Product Manager roles.">
   <link rel="canonical" href="https://andrewylin.com/">
   <link rel="icon" href="/favicon.svg" type="image/svg+xml">
   <link rel="stylesheet" href="/styles.css?v=20261221">
@@ -37,7 +37,7 @@
       "@type": "Person",
       "name": "Andrew Lin",
       "jobTitle": "Product Manager",
-      "description": "Product manager with 8+ years building B2B platforms and APIs, with an engineering background and hands-on LLM agent work.",
+      "description": "Product manager with 8 years building B2B platforms and APIs, with an engineering background and hands-on LLM agent work.",
       "url": "https://andrewylin.com/",
       "image": "https://andrewylin.com/assets/andrew-lin.jpg",
       "email": "mailto:lin.andrew.y@gmail.com",
@@ -74,7 +74,7 @@
       <div class="hero-text">
         <p class="eyebrow">Product Manager · Los Angeles</p>
         <h1>I build B2B platforms and APIs that customers can actually use.</h1>
-        <p class="lede">I'm Andrew Lin, a product manager with 8+ years on multi-tenant, event-driven cloud platforms. I started as an engineer (B.S. EE, UCLA), I base platform decisions on watching how customers work, and I build LLM agents hands-on with GitHub Copilot and Claude Code.</p>
+        <p class="lede">I'm Andrew Lin, a product manager with 8 years on multi-tenant, event-driven cloud platforms. I started as an engineer (B.S. EE, UCLA), I base platform decisions on watching how customers work, and I build LLM agents hands-on with GitHub Copilot and Claude Code.</p>
         <p class="status"><span class="dot" aria-hidden="true"></span>Open to Senior Product Manager roles, US remote or hybrid in Los Angeles.</p>
         <div class="actions">
           <a class="btn primary" href="mailto:lin.andrew.y@gmail.com" target="_blank" rel="noopener">Email me</a>
@@ -225,10 +225,13 @@
   </main>
 
   <footer class="wrap footer">
-    <p>© 2026 Andrew Lin · B.S. Electrical Engineering, UCLA · Eagle Scout · <a href="/privacy">Privacy</a></p>
+    <p>© <span id="year">2026</span> Andrew Lin · B.S. Electrical Engineering, UCLA · Eagle Scout · <a href="/privacy">Privacy</a></p>
   </footer>
 
   <script>
+    // Keep the footer year current
+    document.getElementById('year').textContent = new Date().getFullYear();
+
     // Mobile menu: toggle with the button, close on link tap, outside tap, or Escape
     (() => {
       const btn = document.querySelector('.menu-toggle');
