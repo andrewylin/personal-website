@@ -69,6 +69,47 @@ h3 { font-size: 19px; margin: 0 0 6px; }
 .contact .actions { justify-content: center; }
 .footer { border-top: 1px solid var(--line); padding-top: 24px; padding-bottom: 40px; color: var(--muted); font-size: 14px; }
 
+/* Consulting page */
+.nav nav.short a { white-space: nowrap; }
+.fine, .contact .fine { color: var(--muted); font-size: 15px; margin: 16px 0 0; }
+.sheet { margin: 0; padding: 26px 28px; background: #fff; border-radius: 4px; box-shadow: 0 12px 40px rgba(28,43,54,.15); font-size: 15px; line-height: 1.5; }
+.sheet figcaption { display: flex; flex-wrap: wrap; justify-content: space-between; gap: 2px 12px; padding-bottom: 12px; border-bottom: 1px solid var(--line); color: var(--muted); font-size: 14px; }
+.sheet figcaption span { font-style: italic; }
+.sheet-title { font-size: 19px; font-weight: 700; margin: 16px 0 12px; }
+.sheet ol { margin: 0; padding-left: 20px; }
+.sheet li + li { margin-top: 14px; }
+.sheet li::marker { color: var(--accent); font-weight: 700; }
+.sheet li span { display: block; color: var(--muted); }
+.steps { list-style: none; counter-reset: step; margin: 0; padding: 0; display: grid; grid-template-columns: repeat(3, 1fr); gap: 36px; }
+.steps li { counter-increment: step; display: flex; flex-direction: column; }
+.steps li::before { content: counter(step); font-size: 34px; font-weight: 800; line-height: 1.1; color: var(--accent); margin-bottom: 10px; }
+.steps p { margin: 0 0 14px; color: var(--muted); }
+.steps .cost { margin: auto 0 0; color: var(--ink); font-weight: 600; font-size: 15px; }
+.tasks { list-style: none; margin: 0; padding: 0; display: grid; grid-template-columns: repeat(2, 1fr); column-gap: 48px; }
+.tasks li { padding: 16px 0; border-top: 1px solid var(--line); color: var(--muted); }
+.tasks strong { display: block; color: var(--ink); font-size: 19px; }
+.about { display: grid; grid-template-columns: 260px 1fr; gap: 48px; align-items: center; }
+.about img { border-radius: var(--radius); }
+.about h2 { margin-bottom: 16px; }
+.about p { margin: 0 0 14px; color: var(--muted); }
+.faq { margin: 0; display: grid; grid-template-columns: repeat(2, 1fr); gap: 32px 48px; }
+.faq dt { font-weight: 700; font-size: 19px; line-height: 1.35; margin-bottom: 6px; }
+.faq dd { margin: 0; color: var(--muted); }
+
+/* Privacy page */
+.prose { max-width: 740px; }
+.prose h1 { font-size: 36px; margin-bottom: 8px; }
+.prose h2 { font-size: 22px; margin: 36px 0 8px; scroll-margin-top: 76px; }
+.prose p { margin: 0 0 14px; }
+.prose .fine { margin: 0 0 24px; }
+.footer a { color: inherit; }
+
+/* Home page link to consulting */
+.offer { display: flex; align-items: center; justify-content: space-between; gap: 24px 48px; }
+.offer h2 { margin-bottom: 10px; }
+.offer p { margin: 0; color: var(--muted); max-width: 640px; }
+.offer .btn { flex: none; }
+
 @media (max-width: 860px) {
   .hero { grid-template-columns: 1fr; gap: 32px; padding-top: 40px; }
   .hero-photo { order: -1; max-width: 260px; }
@@ -76,6 +117,10 @@ h3 { font-size: 19px; margin: 0 0 6px; }
   .cards { grid-template-columns: 1fr; }
   .timeline li { grid-template-columns: 1fr; gap: 4px; }
   .nav nav a { margin-left: 14px; }
+  .steps, .tasks, .faq, .about { grid-template-columns: 1fr; }
+  .steps, .about { gap: 28px; }
+  .about picture { max-width: 200px; }
+  .offer { flex-direction: column; align-items: flex-start; }
 }
 @media (max-width: 720px) {
   .menu-toggle { display: inline-flex; align-items: center; gap: 6px; min-height: 40px; padding: 6px 14px; border: 1px solid var(--line); border-radius: 999px; background: none; color: var(--ink); font: inherit; font-size: 15px; cursor: pointer; }
@@ -83,8 +128,12 @@ h3 { font-size: 19px; margin: 0 0 6px; }
   .nav nav.open { display: block; }
   .nav nav a { display: block; margin: 0; padding: 12px 24px; font-size: 17px; color: var(--ink); }
   .nav nav a:hover { background: var(--band); }
+  .nav nav.short { display: flex; position: static; padding: 0; background: none; border: 0; box-shadow: none; }
+  .nav nav.short a { margin-left: 18px; padding: 10px 0; font-size: 15px; }
+  .nav nav.short a:hover { background: none; }
 }
 @media (max-width: 520px) {
+  .nav nav.short .optional { display: none; }
   .stats { grid-template-columns: 1fr; }
   section { padding-top: 52px; padding-bottom: 52px; }
 }

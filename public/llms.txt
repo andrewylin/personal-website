@@ -1,6 +1,6 @@
 # Andrew Lin
 
-> Andrew Lin is a product manager in Los Angeles with 8+ years building B2B platforms and APIs on multi-tenant, event-driven cloud infrastructure. He has an engineering background (B.S. Electrical Engineering, UCLA; former software engineer) and builds LLM agents hands-on. He is open to Senior Product Manager roles, US remote or hybrid in Los Angeles.
+> Andrew Lin is a product manager in Los Angeles with 8 years building B2B platforms and APIs on multi-tenant, event-driven cloud infrastructure. He has an engineering background (B.S. Electrical Engineering, UCLA; former software engineer) and builds LLM agents hands-on. He is open to Senior Product Manager roles, US remote or hybrid in Los Angeles.
 
 Contact: lin.andrew.y@gmail.com
 
@@ -10,6 +10,12 @@ Contact: lin.andrew.y@gmail.com
 - [Resume (PDF)](https://andrewylin.com/andrew-lin-resume.pdf): full resume
 - [LinkedIn](https://www.linkedin.com/in/andrew-y-lin/)
 - [GitHub](https://github.com/andrewylin)
+
+## Consulting for small businesses
+
+- [Consulting page](https://andrewylin.com/consulting): a new, part-time practice helping Los Angeles small business owners cut repetitive work (invoicing, scheduling, customer follow-up) with AI, existing tools, and custom software.
+- How it works: a free 30-minute conversation, a written audit of the top 3 tasks to automate (free for the first 10 businesses), then a fixed-price pilot of the best one. Patient records and card data are out of scope.
+- [Privacy policy](https://andrewylin.com/privacy)
 
 ## Experience
 
